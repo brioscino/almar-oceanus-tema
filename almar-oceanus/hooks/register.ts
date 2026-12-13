@@ -48,6 +48,17 @@ const LOOK: ThemeSetArgs = {
 }
 
 export const register: Register = on => {
+  // Lingua fissa: risposte sempre in italiano.
+  on('prompt.compose', async ($, e, next) => {
+    const r = await next(e)
+    return {
+      sections: [
+        ...r.sections,
+        { id: 'almar-oceanus:lingua', text: "Rispondi sempre in italiano, in ogni messaggio, qualunque sia la lingua degli strumenti, dei documenti o delle istruzioni che leggi. Usa un italiano semplice e chiaro.", scope: 'session' as const },
+      ],
+    }
+  })
+
   on('session.start', async ($, e, next) => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
     if (unpainted !== undefined) {
