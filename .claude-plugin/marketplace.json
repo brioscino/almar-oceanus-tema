@@ -1,0 +1,1 @@
+{ "name": "almar-oceanus", "owner": { "name": "Almar Oceanus" }, "plugins": [ { "name": "almar-oceanus", "source": "./almar-oceanus", "description": "Tema Almar Oceanus per Claude: colori del mare, testo nitido" } ] }
